@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="Research — Hyeonbin Moon">
 <meta name="twitter:description" content="Research overview and current focus areas of Hyeonbin Moon, Ph.D. candidate in Mechanical Engineering at KAIST.">
 
-<link rel="stylesheet" href="styles.css?v=20261121i">
+<link rel="stylesheet" href="styles.css?v=20261202b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,7 +44,7 @@
 }
 </script>
 </head>
-<body>
+<body class="page-research">
 
 <nav>
   <div class="wrap">
@@ -63,109 +63,115 @@
   </div>
 </nav>
 
-<div class="page-banner">
-  <div class="wrap">
-    <h1>Research</h1>
-    <p>Mechanics, simulation, and machine learning for engineering systems.</p>
-  </div>
-</div>
+<div class="home-layout research-layout">
+
+<aside class="page-side">
+  <h1>Research</h1>
+  <p>Mechanics, simulation, and machine learning for engineering systems.</p>
+  <ul class="side-links">
+    <li><a href="#focus-mechanics">Mechanics-Based Material &amp; Structural Modeling</a></li>
+    <li><a href="#focus-piml">Physics-Informed Machine Learning</a></li>
+    <li><a href="#focus-rom">Reduced-Order Modeling for Real-Time Simulation</a></li>
+    <li><a href="#focus-uq">Uncertainty Quantification for Trustworthy Prediction</a></li>
+  </ul>
+</aside>
+
+<main class="home-main research-main">
 
 <section id="research-overview">
-  <div class="wrap">
-    <div class="bio">
+  <div class="bio">
       <p>
-        Mechanics describes how materials and structures respond to load, heat, and deformation, and the finite
-        element method turns that description into engineering predictions. Machine learning adds something new:
-        models that learn directly from data.
+        Mechanics and the finite element method have long allowed engineers to predict how materials and
+        structures respond to load, heat, and deformation, and machine learning now makes it possible to
+        learn such behavior directly from data. My research tries to bring these two together.
+        Engineering data are often limited, noisy, or only indirectly related to the quantity of
+        interest, so I work on building physical laws and numerical structure into the learning itself.
+        The goal is models that remain physically consistent even with little data, both for
+        understanding how materials behave from a few measurements and for predicting how structures
+        respond faster than conventional simulation.
       </p>
       <p>
-        In practice, though, most data-driven models use mechanics and simulation only to generate training
-        data, not as part of the model itself. This becomes a problem when engineering data are sparse, noisy,
-        or only indirectly related to the quantity we care about.
+        Looking ahead, I hope to contribute to simulations that engineers can trust in real time. A
+        prediction is most helpful for an engineering decision when we also know how confident it is.
+        For this reason, I see physics-informed modeling and uncertainty quantification as closely
+        related, and I would like to keep working toward digital twins that are fast, physically
+        consistent, and clear about their uncertainty.
       </p>
-      <p>
-        My research builds physical laws and numerical structure into the learning itself, so that models stay
-        physically consistent even with very little data. I apply this idea in two directions: understanding how
-        materials behave from limited measurements, and predicting how structures respond faster than
-        conventional simulation while still generalizing beyond the training data.
-      </p>
-      <p>
-        Looking ahead, I want simulations that can be trusted in real time. A prediction is only useful for an
-        engineering decision if we also know how confident it is, so I see physics-informed modeling and
-        uncertainty quantification as two parts of the same goal: digital twins that are fast, physically
-        consistent, and honest about their uncertainty.
-      </p>
-    </div>
   </div>
 </section>
 
 <section id="focus">
-  <div class="wrap">
-    <div class="section-head"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><h2>Current Focus</h2></div>
+  <h2>Current Focus</h2>
 
-    <details class="focus-item" open>
-      <summary>Mechanics-Based Material &amp; Structural Modeling</summary>
-      <div class="focus-body">
-        Continuum mechanics and finite element analysis describe how materials deform, fracture, and respond to
-        coupled mechanical, thermal, and electrical loads. Work in this area covers constitutive modeling,
-        multiphysics coupling, and fracture, and uses mechanics to explain what experiments observe at scales
-        where direct measurement is difficult. The constitutive laws, energy principles, and discretizations
-        from this foundation also supply the physics built into the learning models described below, so advances
-        here directly shape what those models can represent.
-        <div class="key-work"><b>Related work</b> &nbsp;<a href="publications.html#pub-12">[12]</a> flexoelectric origin of frictional contrast on ferroelectrics (Science Advances, 2026) &middot; <a href="publications.html#pub-11">[11]</a> energy-based flexoelectric framework (IJNME, 2026) &middot; <a href="publications.html#pub-16">[16]</a> hybrid GNN&ndash;FEM for phase-field fracture (Eng. Fract. Mech., 2027)</div>
-      </div>
-    </details>
+  <details class="focus-block" id="focus-mechanics">
+    <summary><h3>Mechanics-Based Material &amp; Structural Modeling</h3></summary>
+    <p>
+      Continuum mechanics and finite element analysis describe how materials deform, fracture, and respond to
+      coupled mechanical, thermal, and electrical loads. Work in this area covers constitutive modeling,
+      multiphysics coupling, and fracture, and uses mechanics to explain what experiments observe at scales
+      where direct measurement is difficult. The constitutive laws, energy principles, and discretizations
+      from this foundation also supply the physics built into the learning models described below, so advances
+      here directly shape what those models can represent.
+    </p>
+    <div class="key-work"><b>Related work</b> &nbsp;<a href="publications.html#pub-12">[12]</a> flexoelectric origin of frictional contrast on ferroelectrics (Science Advances, 2026) &middot; <a href="publications.html#pub-11">[11]</a> energy-based flexoelectric framework (IJNME, 2026) &middot; <a href="publications.html#pub-16">[16]</a> hybrid GNN&ndash;FEM for phase-field fracture (Eng. Fract. Mech., 2027)</div>
+  </details>
 
-    <details class="focus-item">
-      <summary>Physics-Informed Machine Learning</summary>
-      <div class="focus-body">
-        Physics-informed machine learning builds governing equations, energy principles, and numerical structure
-        directly into the model. With the physics ruling out unrealistic solutions, these models learn from far
-        less data, infer properties that cannot be measured directly, and remain reliable outside the training
-        range. Physics can enter as a soft penalty in the loss or as a hard constraint through the architecture
-        or a differentiable solver, and that choice affects accuracy, cost, and robustness. Applications include
-        identifying material behavior from limited tests, predicting full-field responses, and solving inverse
-        problems in design and manufacturing.
-        <div class="key-work"><b>Related work</b> &nbsp;<a href="publications.html#pub-5">[5]</a> hyperelastic law discovery from scarce data (CMAME, 2025) &middot; <a href="publications.html#pub-6">[6]</a> label-free thermoelectric inference with neural operators (npj Comput. Mater., 2025) &middot; <a href="publications.html#pub-15">[15]</a> differentiable FEM vs. PINN for inverse analysis (CACIE, 2026) &middot; <a href="publications.html#pub-9">[9]</a> perspective on PIML for material characterization (2025)</div>
-      </div>
-    </details>
+  <details class="focus-block" id="focus-piml">
+    <summary><h3>Physics-Informed Machine Learning</h3></summary>
+    <p>
+      Physics-informed machine learning builds governing equations, energy principles, and numerical structure
+      directly into the model. With the physics ruling out unrealistic solutions, these models learn from far
+      less data, infer properties that cannot be measured directly, and remain reliable outside the training
+      range. Physics can enter as a soft penalty in the loss or as a hard constraint through the architecture
+      or a differentiable solver, and that choice affects accuracy, cost, and robustness. Applications include
+      identifying material behavior from limited tests, predicting full-field responses, and solving inverse
+      problems in design and manufacturing.
+    </p>
+    <div class="key-work"><b>Related work</b> &nbsp;<a href="publications.html#pub-5">[5]</a> hyperelastic law discovery from scarce data (CMAME, 2025) &middot; <a href="publications.html#pub-6">[6]</a> label-free thermoelectric inference with neural operators (npj Comput. Mater., 2025) &middot; <a href="publications.html#pub-15">[15]</a> differentiable FEM vs. PINN for inverse analysis (CACIE, 2026) &middot; <a href="publications.html#pub-9">[9]</a> perspective on PIML for material characterization (2025)</div>
+  </details>
 
-    <details class="focus-item">
-      <summary>Reduced-Order Modeling for Real-Time Simulation</summary>
-      <div class="focus-body">
-        High-fidelity simulation is often too slow for design iteration and online use. Reduced-order and
-        surrogate models keep the essential physics while running in near real time, which makes repeated
-        evaluation and rapid what-if analysis practical. The open question is how to keep them accurate under
-        geometries, loads, and operating conditions that were not part of the training data. Combining learned
-        components with physics-based solvers, rather than replacing the solver entirely, is one route to models
-        that are both fast and transferable.
-        <div class="key-work"><b>Related work</b> &nbsp;<a href="publications.html#pub-16">[16]</a> physics-regularized GNN&ndash;FEM surrogate that generalizes across geometries and meshes (Eng. Fract. Mech., 2027)</div>
-      </div>
-    </details>
+  <details class="focus-block" id="focus-rom">
+    <summary><h3>Reduced-Order Modeling for Real-Time Simulation</h3></summary>
+    <p>
+      High-fidelity simulation is often too slow for design iteration and online use. Reduced-order and
+      surrogate models keep the essential physics while running in near real time, which makes repeated
+      evaluation and rapid what-if analysis practical. The open question is how to keep them accurate under
+      geometries, loads, and operating conditions that were not part of the training data. Combining learned
+      components with physics-based solvers, rather than replacing the solver entirely, is one route to models
+      that are both fast and transferable.
+    </p>
+    <div class="key-work"><b>Related work</b> &nbsp;<a href="publications.html#pub-16">[16]</a> physics-regularized GNN&ndash;FEM surrogate that generalizes across geometries and meshes (Eng. Fract. Mech., 2027)</div>
+  </details>
 
-    <details class="focus-item">
-      <summary>Uncertainty Quantification for Trustworthy Prediction</summary>
-      <div class="focus-body">
-        A prediction can guide an engineering decision only when its reliability is known. Uncertainty
-        quantification separates noise in the data from gaps in the model and attaches a confidence level to
-        each prediction. The distinction matters in practice: noise calls for better measurements, while model
-        uncertainty calls for more data or a better model. Combined with fast physics-based models, uncertainty
-        estimates let a digital twin report not only what a structure is doing but also how far that assessment
-        can be trusted.
-        <div class="key-work"><b>Related work</b> &nbsp;<a href="publications.html#pub-13">[13]</a> Bayesian neural networks separating aleatoric and epistemic uncertainty for SHM (IJPEM-GT, 2026)</div>
-      </div>
-    </details>
-  </div>
+  <details class="focus-block" id="focus-uq">
+    <summary><h3>Uncertainty Quantification for Trustworthy Prediction</h3></summary>
+    <p>
+      A prediction can guide an engineering decision only when its reliability is known. Uncertainty
+      quantification separates noise in the data from gaps in the model and attaches a confidence level to
+      each prediction. The distinction matters in practice: noise calls for better measurements, while model
+      uncertainty calls for more data or a better model. Combined with fast physics-based models, uncertainty
+      estimates let a digital twin report not only what a structure is doing but also how far that assessment
+      can be trusted.
+    </p>
+    <div class="key-work"><b>Related work</b> &nbsp;<a href="publications.html#pub-13">[13]</a> Bayesian neural networks separating aleatoric and epistemic uncertainty for SHM (IJPEM-GT, 2026)</div>
+  </details>
 </section>
 
+</main>
+</div>
+
 <footer id="contact">
-  <div class="wrap">
+  <div class="home-foot">
     <span>© 2026 Hyeonbin Moon</span>
     <span>mhb0123@kaist.ac.kr · KAIST</span>
   </div>
 </footer>
 
 <script>
+  function openTopic(id){ var d = document.getElementById(id); if (d && d.tagName === 'DETAILS') d.open = true; }
+  document.querySelectorAll('.side-links a').forEach(function(a){ a.addEventListener('click', function(){ openTopic(a.getAttribute('href').slice(1)); }); });
+  if (location.hash) openTopic(location.hash.slice(1));
+  window.addEventListener('hashchange', function(){ openTopic(location.hash.slice(1)); });
   (function(){
     var toggle = document.getElementById('navToggle');
     var list = document.getElementById('navList');

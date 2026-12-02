@@ -367,7 +367,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 }
 
 /* ---------- Home: two-column layout (profile sidebar + compact sections), 2026-12 ---------- */
-.page-home nav .wrap{max-width:1240px;}
+.page-home nav .wrap,.page-research nav .wrap,.page-pubs nav .wrap{max-width:1240px;}
 .home-layout{max-width:1240px;margin:0 auto;padding:36px 36px 0;display:grid;grid-template-columns:230px minmax(0,1fr);gap:52px;align-items:start;}
 
 .profile{position:sticky;top:90px;font-size:14.5px;line-height:1.5;color:var(--ink-soft);}
@@ -419,3 +419,52 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
   .home-main .news-list li{grid-template-columns:72px minmax(0,1fr);gap:10px;}
   .home-main .bio p{text-align:left;hyphens:manual;}
 }
+
+/* Home: collapsible sections (Talks, Reviewer), closed by default */
+.home-main details.fold summary{list-style:none;cursor:pointer;}
+.home-main details.fold summary::-webkit-details-marker{display:none;}
+.home-main details.fold summary::marker{content:"";}
+.home-main details.fold summary h2{display:flex;align-items:baseline;gap:8px;}
+.home-main details.fold summary h2::after{content:"";align-self:center;width:7px;height:7px;margin:0 6px 0 auto;border-right:1.6px solid var(--ink-soft);border-bottom:1.6px solid var(--ink-soft);transform:rotate(-45deg);transition:transform 0.2s ease;}
+.home-main details.fold[open] summary h2::after{transform:rotate(45deg);}
+.home-main details.fold summary:hover h2::after{border-color:var(--accent);}
+.home-main details.fold summary:hover h2{color:var(--accent);}
+.home-main details.fold:not([open]) summary h2{margin-bottom:0;}
+
+/* Research: same two columns as Home; title + topic links on the left, everything visible on the right */
+.page-side{position:sticky;top:90px;font-size:14.5px;line-height:1.5;color:var(--ink-soft);}
+.page-side h1{font-size:26px;color:var(--ink);margin:4px 0 10px;}
+.page-side p{margin:0 0 18px;}
+.side-links{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);}
+.side-links li{margin:0 0 9px;}
+.side-links a{color:var(--ink);border-bottom:none;}
+.side-links a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
+.research-main .bio p{margin:0 0 12px;}
+.research-main .bio p:last-child{margin-bottom:0;}
+.focus-block{border-bottom:1px solid var(--line);scroll-margin-top:80px;}
+.focus-block summary{list-style:none;cursor:pointer;display:flex;align-items:center;padding:11px 0;}
+.focus-block summary::-webkit-details-marker{display:none;}
+.focus-block summary::marker{content:"";}
+.focus-block summary::after{content:"";width:7px;height:7px;margin:0 6px 0 auto;border-right:1.6px solid var(--ink-soft);border-bottom:1.6px solid var(--ink-soft);transform:rotate(-45deg);transition:transform 0.2s ease;}
+.focus-block[open] summary::after{transform:rotate(45deg);}
+.focus-block summary:hover h3{color:var(--accent);}
+.focus-block summary:hover::after{border-color:var(--accent);}
+.focus-block h3{font-size:15.5px;font-weight:600;color:var(--ink);margin:0;}
+.focus-block p{margin:0;font-size:15px;line-height:1.65;color:var(--ink);text-align:justify;hyphens:auto;}
+.research-main .key-work{margin:8px 0 14px;padding:7px 12px;font-size:13px;line-height:1.5;color:var(--ink-soft);}
+.research-main #focus h2{margin-bottom:0;}
+.research-main .key-work b{color:var(--ink);}
+@media (max-width:860px){
+  .page-side{position:static;}
+  .page-side h1{font-size:24px;}
+  .side-links{display:flex;flex-wrap:wrap;gap:6px 16px;}
+  .side-links li{margin:0;}
+}
+@media (max-width:600px){.focus-block p{text-align:left;hyphens:manual;}}
+
+/* Publications: same layout, one step smaller type */
+.page-pubs .section-head h2{font-size:18.5px;}
+.page-pubs .pub-legend{font-size:12.5px;}
+.page-pubs .pub-title,.page-pubs .pub-num{font-size:14.5px;}
+.page-pubs .pub-meta,.page-pubs .pub-venue{font-size:13px;}
+.page-pubs .pub-links a{font-size:10.5px;padding:1px 9px;}
