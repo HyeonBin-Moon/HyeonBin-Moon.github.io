@@ -343,7 +343,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 .news-list{list-style:none;margin:0;padding:0;}
 .news-list li{display:flex;gap:18px;padding:7px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5;}
 .news-list li:last-child{border-bottom:none;}
-.news-date{flex:0 0 78px;font-family:Arial, Helvetica, sans-serif;font-size:14px;color:var(--ink-soft);padding-top:1px;}
+.news-date{flex:0 0 78px;font-family:Arial, Helvetica, 'Helvetica Neue', -apple-system, 'Segoe UI', sans-serif;font-size:14px;color:var(--ink-soft);padding-top:1px;}
 .news-text a{margin-left:4px;font-size:14px;}
 
 /* Publications: figure thumbnail next to each entry (Selected-publications style) */
@@ -355,7 +355,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 .pub-venue{font-size:14px;color:var(--ink-soft);line-height:1.35;}
 .pub-venue em{font-style:italic;color:var(--accent);}
 .pub-links{margin-top:6px;}
-.pub-links a{display:inline-block;font-family:Arial, Helvetica, sans-serif;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);border:1px solid var(--ink-soft);border-radius:3px;padding:2px 10px;}
+.pub-links a{display:inline-block;font-family:Arial, Helvetica, 'Helvetica Neue', -apple-system, 'Segoe UI', sans-serif;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);border:1px solid var(--ink-soft);border-radius:3px;padding:2px 10px;}
 .pub-links a:hover{border-color:var(--accent);color:var(--accent);}
 @media (max-width:640px){.pub{grid-template-columns:1fr;}.pub-thumb{width:100%;height:170px;}}
 
@@ -394,7 +394,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 .home-main .row:hover,.home-main .news-list li:hover{background:none;}
 .home-main .news-date,.home-main .edu-dates,.home-main .award-year,.home-main .grant-dates,.home-main .talk-date{display:block;margin:0;padding-top:1px;font-size:14px;font-weight:400;color:var(--ink-soft);width:auto;}
 .home-main .edu-degree,.home-main .grant-title,.home-main .talk-title{font-size:15px;font-weight:600;margin:0;color:var(--ink);}
-.home-main .edu-meta,.home-main .grant-meta,.home-main .talk-place{font-size:13.5px;line-height:1.45;color:var(--ink-soft);}
+.home-main .edu-meta,.home-main .grant-meta,.home-main .talk-place{font-size:13px;line-height:1.45;color:var(--ink-soft);}
 .home-main .award-name{font-size:15px;font-weight:600;color:var(--ink);}
 .home-main .award-org{font-size:15px;color:var(--ink-soft);}
 .home-main .talk-tag,.home-main .grant-role{font-size:10.5px;padding:0 6px;margin-right:7px;vertical-align:1px;}
@@ -433,7 +433,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 
 /* Research: same two columns as Home; title + topic links on the left, everything visible on the right */
 .page-side{position:sticky;top:90px;font-size:14.5px;line-height:1.5;color:var(--ink-soft);}
-.page-side h1{font-size:26px;color:var(--ink);margin:4px 0 10px;}
+.page-side h1{font-size:23px;color:var(--ink);margin:4px 0 10px;}
 .page-side p{margin:0 0 18px;}
 .side-links{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);}
 .side-links li{margin:0 0 9px;}
@@ -456,7 +456,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 .research-main .key-work b{color:var(--ink);}
 @media (max-width:860px){
   .page-side{position:static;}
-  .page-side h1{font-size:24px;}
+  .page-side h1{font-size:21px;}
   .side-links{display:flex;flex-wrap:wrap;gap:6px 16px;}
   .side-links li{margin:0;}
 }
