@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Research — Hyeonbin Moon</title>
+<title>Research | Hyeonbin Moon</title>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23466E90'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EHM%3C/text%3E%3C/svg%3E">
 
-<meta name="description" content="Research overview and current focus areas of Hyeonbin Moon, Ph.D. candidate in Mechanical Engineering at KAIST — physics-informed machine learning, reduced-order modeling, uncertainty quantification, and digital twins.">
+<meta name="description" content="Research overview and current focus areas of Hyeonbin Moon, Ph.D. candidate in Mechanical Engineering at KAIST: physics-informed machine learning, reduced-order modeling, uncertainty quantification, and digital twins.">
 
 <meta property="og:image" content="https://hyeonbin-moon.github.io/img/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -15,10 +15,10 @@
 <meta property="og:url" content="https://hyeonbin-moon.github.io/">
 <meta name="twitter:image" content="https://hyeonbin-moon.github.io/img/og-card.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Research — Hyeonbin Moon">
-<meta property="og:description" content="Research overview and current focus areas of Hyeonbin Moon, Ph.D. candidate in Mechanical Engineering at KAIST — physics-informed machine learning, reduced-order modeling, uncertainty quantification, and digital twins.">
+<meta property="og:title" content="Research | Hyeonbin Moon">
+<meta property="og:description" content="Research overview and current focus areas of Hyeonbin Moon, Ph.D. candidate in Mechanical Engineering at KAIST: physics-informed machine learning, reduced-order modeling, uncertainty quantification, and digital twins.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Research — Hyeonbin Moon">
+<meta name="twitter:title" content="Research | Hyeonbin Moon">
 <meta name="twitter:description" content="Research overview and current focus areas of Hyeonbin Moon, Ph.D. candidate in Mechanical Engineering at KAIST.">
 
 <link rel="stylesheet" href="styles.css?v=20261202e">
@@ -81,21 +81,18 @@
 <section id="research-overview">
   <div class="bio">
       <p>
-        Mechanics and the finite element method have long allowed engineers to predict how materials and
-        structures respond to load, heat, and deformation, and machine learning now makes it possible to
-        learn such behavior directly from data. My research tries to bring these two together.
-        Engineering data are often limited, noisy, or only indirectly related to the quantity of
-        interest, so I work on building physical laws and numerical structure into the learning itself.
-        The goal is models that remain physically consistent even with little data, both for
-        understanding how materials behave from a few measurements and for predicting how structures
-        respond faster than conventional simulation.
+        The finite element method lets engineers predict how materials and structures respond to load, and
+        machine learning can learn such behavior from data. My research brings the two together. Engineering
+        data are usually scarce and noisy, and they often measure something other than the quantity we need, so
+        I build physical laws and numerical structure into the learning itself. These models stay physically
+        consistent with little data. I use them to identify how a material behaves from a few measurements and
+        to predict how a structure responds faster than conventional simulation.
       </p>
       <p>
-        Looking ahead, I hope to contribute to simulations that engineers can trust in real time. A
-        prediction is most helpful for an engineering decision when we also know how confident it is.
-        For this reason, I see physics-informed modeling and uncertainty quantification as closely
-        related, and I would like to keep working toward digital twins that are fast, physically
-        consistent, and clear about their uncertainty.
+        Next, I would like to build simulations that engineers can trust in real time. A prediction helps a
+        decision only when we know how confident it is, so I see physics-informed modeling and uncertainty
+        quantification as closely related. I hope to keep working toward digital twins that are fast and clear
+        about their uncertainty.
       </p>
   </div>
 </section>
@@ -106,12 +103,10 @@
   <details class="focus-block" id="focus-mechanics">
     <summary><h3>Mechanics-Based Material &amp; Structural Modeling</h3></summary>
     <p>
-      Continuum mechanics and finite element analysis describe how materials deform, fracture, and respond to
-      coupled mechanical, thermal, and electrical loads. Work in this area covers constitutive modeling,
-      multiphysics coupling, and fracture, and uses mechanics to explain what experiments observe at scales
-      where direct measurement is difficult. The constitutive laws, energy principles, and discretizations
-      from this foundation also supply the physics built into the learning models described below, so advances
-      here directly shape what those models can represent.
+      Continuum mechanics and finite element analysis are the base of my work. I use them for constitutive
+      modeling, multiphysics coupling, and fracture, and to explain what experiments observe at scales where
+      direct measurement is hard, such as the flexoelectric origin of frictional contrast on ferroelectrics. The
+      same constitutive laws and energy principles become the physics inside the learning models below.
     </p>
     <div class="key-work"><b>Related work</b> &nbsp;<a href="publications.html#pub-12">[12]</a> flexoelectric origin of frictional contrast on ferroelectrics (Science Advances, 2026) &middot; <a href="publications.html#pub-11">[11]</a> energy-based flexoelectric framework (IJNME, 2026) &middot; <a href="publications.html#pub-16">[16]</a> hybrid GNN&ndash;FEM for phase-field fracture (Eng. Fract. Mech., 2027)</div>
   </details>
@@ -119,13 +114,12 @@
   <details class="focus-block" id="focus-piml">
     <summary><h3>Physics-Informed Machine Learning</h3></summary>
     <p>
-      Physics-informed machine learning builds governing equations, energy principles, and numerical structure
-      directly into the model. With the physics ruling out unrealistic solutions, these models learn from far
-      less data, infer properties that cannot be measured directly, and remain reliable outside the training
-      range. Physics can enter as a soft penalty in the loss or as a hard constraint through the architecture
-      or a differentiable solver, and that choice affects accuracy, cost, and robustness. Applications include
-      identifying material behavior from limited tests, predicting full-field responses, and solving inverse
-      problems in design and manufacturing.
+      Here the governing equations and energy principles are built into the model, which steers it away from
+      physically impossible solutions. Such models need much less data and stay reliable beyond the training
+      range. Physics can enter softly, as a penalty in the loss, or strictly, through the architecture or a
+      differentiable solver, and I have compared the two in practice. I use these models mainly to identify
+      material laws from a few tests and to solve inverse problems where the quantity of interest cannot be
+      measured directly.
     </p>
     <div class="key-work"><b>Related work</b> &nbsp;<a href="publications.html#pub-5">[5]</a> hyperelastic law discovery from scarce data (CMAME, 2025) &middot; <a href="publications.html#pub-17">[17]</a> yield function discovery with convex neural networks (CMAME, accepted) &middot; <a href="publications.html#pub-6">[6]</a> label-free thermoelectric inference with neural operators (npj Comput. Mater., 2025) &middot; <a href="publications.html#pub-15">[15]</a> differentiable FEM vs. PINN for inverse analysis (CACIE, 2026) &middot; <a href="publications.html#pub-9">[9]</a> perspective on PIML for material characterization (2025)</div>
   </details>
@@ -133,12 +127,10 @@
   <details class="focus-block" id="focus-rom">
     <summary><h3>Reduced-Order Modeling for Real-Time Simulation</h3></summary>
     <p>
-      High-fidelity simulation is often too slow for design iteration and online use. Reduced-order and
-      surrogate models keep the essential physics while running in near real time, which makes repeated
-      evaluation and rapid what-if analysis practical. The open question is how to keep them accurate under
-      geometries, loads, and operating conditions that were not part of the training data. Combining learned
-      components with physics-based solvers, rather than replacing the solver entirely, is one route to models
-      that are both fast and transferable.
+      High-fidelity simulation is often too slow for design iteration or online use. Reduced-order and surrogate
+      models keep the essential physics and run in near real time, but they tend to lose accuracy on geometries
+      and loads they were not trained on. My approach is to keep the physics-based solver and let a learned
+      model take over only part of the work, which helps the model carry over to new geometries and meshes.
     </p>
     <div class="key-work"><b>Related work</b> &nbsp;<a href="publications.html#pub-16">[16]</a> physics-regularized GNN&ndash;FEM surrogate that generalizes across geometries and meshes (Eng. Fract. Mech., 2027)</div>
   </details>
@@ -146,12 +138,10 @@
   <details class="focus-block" id="focus-uq">
     <summary><h3>Uncertainty Quantification for Trustworthy Prediction</h3></summary>
     <p>
-      A prediction can guide an engineering decision only when its reliability is known. Uncertainty
-      quantification separates noise in the data from gaps in the model and attaches a confidence level to
-      each prediction. The distinction matters in practice: noise calls for better measurements, while model
-      uncertainty calls for more data or a better model. Combined with fast physics-based models, uncertainty
-      estimates let a digital twin report not only what a structure is doing but also how far that assessment
-      can be trusted.
+      Uncertainty quantification attaches a confidence level to each prediction and separates noise in the data
+      (aleatoric) from gaps in the model (epistemic). The two call for different fixes. Noise calls for better
+      measurements, while model uncertainty calls for more data or a better model. Paired with fast
+      physics-based models, these estimates let a digital twin report how far its own assessment can be trusted.
     </p>
     <div class="key-work"><b>Related work</b> &nbsp;<a href="publications.html#pub-13">[13]</a> Bayesian neural networks separating aleatoric and epistemic uncertainty for SHM (IJPEM-GT, 2026)</div>
   </details>
